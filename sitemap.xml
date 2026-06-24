@@ -1,0 +1,75 @@
+<?php
+// ====== إنشاء خريطة الموقع تلقائياً ======
+header('Content-Type: application/xml; charset=utf-8');
+
+require_once 'inc/db.php';
+require_once 'inc/functions.php';
+
+$base_url = 'https://iegco.com'; // غيّر إلى رابط موقعك
+
+$pages = [
+    '',
+    'about.php',
+    'products.php',
+    'industries.php',
+    'production.php',
+    'maintenance-request.php',
+    'quotation-request.php',
+    'testimonials.php',
+    'faq.php',
+    'blog.php',
+    'contact.php',
+    'track-order.php'
+];
+
+$products = [];
+try {
+    $stmt = $pdo->query("SELECT slug, updated_at FROM products WHERE status = 1");
+    $products = $stmt->fetchAll();
+} catch (PDOException $e) {
+    $products = [];
+}
+
+$blog_posts = [];
+try {
+    $stmt = $pdo->query("SELECT slug, created_at FROM blog_posts WHERE status = 1");
+    $blog_posts = $stmt->fetchAll();
+} catch (PDOException $e) {
+    $blog_posts = [];
+}
+
+echo '<?xml version="1.0" encoding="UTF-8"?>';
+?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    
+    <!-- الصفحات الثابتة -->
+    <?php foreach ($pages as $page): ?>
+    <url>
+        <loc><?= $base_url . '/' . $page ?></loc>
+        <lastmod><?= date('Y-m-d') ?></lastmod>
+        <changefreq>weekly</changefreq>
+        <priority><?= $page == '' ? '1.0' : '0.8' ?></priority>
+    </url>
+    <?php endforeach; ?>
+    
+    <!-- المنتجات -->
+    <?php foreach ($products as $product): ?>
+    <url>
+        <loc><?= $base_url . '/product/' . $product['slug'] ?></loc>
+        <lastmod><?= date('Y-m-d', strtotime($product['updated_at'] ?? date('Y-m-d'))) ?></lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <?php endforeach; ?>
+    
+    <!-- مقالات المدونة -->
+    <?php foreach ($blog_posts as $post): ?>
+    <url>
+        <loc><?= $base_url . '/blog/' . $post['slug'] ?></loc>
+        <lastmod><?= date('Y-m-d', strtotime($post['created_at'])) ?></lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <?php endforeach; ?>
+    
+</urlset>

@@ -1,0 +1,40 @@
+# ============================================================
+# IEGCO - ملف .htaccess (يعمل على جميع السيرفرات)
+# ============================================================
+
+# ====== تشغيل محرك إعادة الكتابة ======
+RewriteEngine On
+
+# ====== إعادة توجيه الروابط الجميلة (SEO Friendly) ======
+# مثال: /product/cij-printer-x5000 → /product.php?slug=cij-printer-x5000
+RewriteRule ^product/([a-zA-Z0-9\-]+)/?$ product.php?slug=$1 [L,QSA]
+RewriteRule ^blog/([a-zA-Z0-9\-]+)/?$ blog-post.php?slug=$1 [L,QSA]
+
+# ====== إزالة www من الرابط ======
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# ====== منع عرض محتويات المجلدات ======
+Options -Indexes
+
+# ====== حماية ملفات التكوين ======
+<FilesMatch "^(config|database|db)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ====== منع الوصول إلى ملف .htaccess ======
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# ====== أمان إضافي ======
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+</IfModule>
+
+# ====== إعادة توجيه 404 ======
+ErrorDocument 404 /404.php

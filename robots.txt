@@ -1,0 +1,33 @@
+# ============================================================
+# IEGCO - Robots.txt
+# ============================================================
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /inc/
+Disallow: /uploads/
+Disallow: /assets/
+Disallow: /login.php
+Disallow: /logout.php
+Disallow: /register.php
+Disallow: /checkout.php
+
+# ====== خريطة الموقع ======
+Sitemap: https://iegco.com/sitemap.xml
+
+# ====== وقت إعادة الزحف ======
+Crawl-delay: 5
+
+# ====== للمتصفحات ======
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /inc/
+Disallow: /uploads/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /inc/
+Disallow: /uploads/
